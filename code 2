@@ -1,0 +1,76 @@
+#include <cstdlib>
+#include <iostream>
+#include <limits>
+#include <string>
+#include "Library.h"
+
+using namespace std;
+
+int readInt(const string& prompt) {
+    int x;
+    while (true) {
+        cout << prompt;
+        if (cin >> x) {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return x;
+        }
+        if (cin.eof()) exit(0);
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Please enter a number.\n";
+    }
+}
+
+string readLine(const string& prompt) {
+    cout << prompt;
+    string s;
+    if (!getline(cin, s)) exit(0);
+    return s;
+}
+
+int main() {
+    Library lib;
+    int choice;
+
+    do {
+        cout << "\n===== Library Management System =====\n"
+             << "1. Add book\n"
+             << "2. Show all books\n"
+             << "3. Search book\n"
+             << "4. Issue book\n"
+             << "5. Return book\n"
+             << "0. Exit\n";
+        choice = readInt("Enter choice: ");
+
+        switch (choice) {
+            case 1: {
+                string title = readLine("Title: ");
+                string author = readLine("Author: ");
+                lib.addBook(title, author);
+                break;
+            }
+            case 2:
+                lib.showAll();
+                break;
+            case 3:
+                lib.search(readLine("Search keyword: "));
+                break;
+            case 4: {
+                int id = readInt("Book ID: ");
+                string member = readLine("Member name: ");
+                lib.issueBook(id, member);
+                break;
+            }
+            case 5:
+                lib.returnBook(readInt("Book ID: "));
+                break;
+            case 0:
+                cout << "Goodbye!\n";
+                break;
+            default:
+                cout << "Invalid choice.\n";
+        }
+    } while (choice != 0);
+
+    return 0;
+}
