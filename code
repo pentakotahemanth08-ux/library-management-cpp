@@ -1,0 +1,31 @@
+#pragma once
+#include <string>
+
+class Book {
+private:
+    int id;
+    std::string title;
+    std::string author;
+    bool issued;
+    std::string issuedTo;
+
+public:
+    Book(int id, const std::string& title, const std::string& author)
+        : id(id), title(title), author(author), issued(false) {}
+
+    int getId() const { return id; }
+    const std::string& getTitle() const { return title; }
+    const std::string& getAuthor() const { return author; }
+    bool isIssued() const { return issued; }
+    const std::string& getIssuedTo() const { return issuedTo; }
+
+    void issue(const std::string& member) {
+        issued = true;
+        issuedTo = member;
+    }
+
+    void giveBack() {
+        issued = false;
+        issuedTo.clear();
+    }
+};
